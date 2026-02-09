@@ -1,4 +1,4 @@
-//外部时钟示例程序
+//外部时钟示例
 
 #include <STC89C52RC.h>
 #include "delay.h"
