@@ -1,0 +1,465 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 4.2.0 #13081 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module main
+                                      6 	.optsdcc -mmcs51 --model-small
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _main
+                                     12 	.globl _DS1302_readbyte
+                                     13 	.globl _DS1302_writebyte
+                                     14 	.globl _lcd1602_show_string
+                                     15 	.globl _lcd1602_init
+                                     16 	.globl _P47
+                                     17 	.globl _P46
+                                     18 	.globl _P45
+                                     19 	.globl _P44
+                                     20 	.globl _P43
+                                     21 	.globl _P42
+                                     22 	.globl _P41
+                                     23 	.globl _P40
+                                     24 	.globl _P
+                                     25 	.globl _F1
+                                     26 	.globl _OV
+                                     27 	.globl _RS0
+                                     28 	.globl _RS1
+                                     29 	.globl _F0
+                                     30 	.globl _AC
+                                     31 	.globl _CY
+                                     32 	.globl _CP_RL2
+                                     33 	.globl _C_T2
+                                     34 	.globl _TR2
+                                     35 	.globl _EXEN2
+                                     36 	.globl _TCLK
+                                     37 	.globl _RCLK
+                                     38 	.globl _EXF2
+                                     39 	.globl _TF2
+                                     40 	.globl _IT2
+                                     41 	.globl _IE2
+                                     42 	.globl _EX2
+                                     43 	.globl _PX2
+                                     44 	.globl _IT3
+                                     45 	.globl _IE3
+                                     46 	.globl _EX3
+                                     47 	.globl _PX3
+                                     48 	.globl _PX0
+                                     49 	.globl _PT0
+                                     50 	.globl _PX1
+                                     51 	.globl _PT1
+                                     52 	.globl _PS
+                                     53 	.globl _PT2
+                                     54 	.globl _RXD
+                                     55 	.globl _TXD
+                                     56 	.globl _INT0
+                                     57 	.globl _INT1
+                                     58 	.globl _T0
+                                     59 	.globl _T1
+                                     60 	.globl _WR
+                                     61 	.globl _RD
+                                     62 	.globl _P37
+                                     63 	.globl _P36
+                                     64 	.globl _P35
+                                     65 	.globl _P34
+                                     66 	.globl _P33
+                                     67 	.globl _P32
+                                     68 	.globl _P31
+                                     69 	.globl _P30
+                                     70 	.globl _EX0
+                                     71 	.globl _ET0
+                                     72 	.globl _EX1
+                                     73 	.globl _ET1
+                                     74 	.globl _ES
+                                     75 	.globl _ET2
+                                     76 	.globl _EC
+                                     77 	.globl _EA
+                                     78 	.globl _P27
+                                     79 	.globl _P26
+                                     80 	.globl _P25
+                                     81 	.globl _P24
+                                     82 	.globl _P23
+                                     83 	.globl _P22
+                                     84 	.globl _P21
+                                     85 	.globl _P20
+                                     86 	.globl _RI
+                                     87 	.globl _TI
+                                     88 	.globl _RB8
+                                     89 	.globl _TB8
+                                     90 	.globl _REN
+                                     91 	.globl _SM2
+                                     92 	.globl _SM1
+                                     93 	.globl _SM0
+                                     94 	.globl _T2
+                                     95 	.globl _T2EX
+                                     96 	.globl _P17
+                                     97 	.globl _P16
+                                     98 	.globl _P15
+                                     99 	.globl _P14
+                                    100 	.globl _P13
+                                    101 	.globl _P12
+                                    102 	.globl _P11
+                                    103 	.globl _P10
+                                    104 	.globl _IT0
+                                    105 	.globl _IE0
+                                    106 	.globl _IT1
+                                    107 	.globl _IE1
+                                    108 	.globl _TR0
+                                    109 	.globl _TF0
+                                    110 	.globl _TR1
+                                    111 	.globl _TF1
+                                    112 	.globl _P07
+                                    113 	.globl _P06
+                                    114 	.globl _P05
+                                    115 	.globl _P04
+                                    116 	.globl _P03
+                                    117 	.globl _P02
+                                    118 	.globl _P01
+                                    119 	.globl _P00
+                                    120 	.globl _B
+                                    121 	.globl _P4
+                                    122 	.globl _ISP_CONTR
+                                    123 	.globl _ISP_TRIG
+                                    124 	.globl _ISP_CMD
+                                    125 	.globl _ISP_ADDRL
+                                    126 	.globl _ISP_ADDRH
+                                    127 	.globl _ISP_DATA
+                                    128 	.globl _WDT_CONTR
+                                    129 	.globl _ACC
+                                    130 	.globl _PSW
+                                    131 	.globl _TH2
+                                    132 	.globl _TL2
+                                    133 	.globl _RCAP2H
+                                    134 	.globl _RCAP2L
+                                    135 	.globl _T2MOD
+                                    136 	.globl _T2CON
+                                    137 	.globl _XICON
+                                    138 	.globl _SADEN
+                                    139 	.globl _IP
+                                    140 	.globl _IPH
+                                    141 	.globl _P3
+                                    142 	.globl _SADDR
+                                    143 	.globl _IE
+                                    144 	.globl _AUXR1
+                                    145 	.globl _P2
+                                    146 	.globl _SBUF
+                                    147 	.globl _SCON
+                                    148 	.globl _P1
+                                    149 	.globl _AUXR
+                                    150 	.globl _TH1
+                                    151 	.globl _TH0
+                                    152 	.globl _TL1
+                                    153 	.globl _TL0
+                                    154 	.globl _TMOD
+                                    155 	.globl _TCON
+                                    156 	.globl _PCON
+                                    157 	.globl _DPH
+                                    158 	.globl _DPL
+                                    159 	.globl _SP
+                                    160 	.globl _P0
+                                    161 ;--------------------------------------------------------
+                                    162 ; special function registers
+                                    163 ;--------------------------------------------------------
+                                    164 	.area RSEG    (ABS,DATA)
+      000000                        165 	.org 0x0000
+                           000080   166 _P0	=	0x0080
+                           000081   167 _SP	=	0x0081
+                           000082   168 _DPL	=	0x0082
+                           000083   169 _DPH	=	0x0083
+                           000087   170 _PCON	=	0x0087
+                           000088   171 _TCON	=	0x0088
+                           000089   172 _TMOD	=	0x0089
+                           00008A   173 _TL0	=	0x008a
+                           00008B   174 _TL1	=	0x008b
+                           00008C   175 _TH0	=	0x008c
+                           00008D   176 _TH1	=	0x008d
+                           00008E   177 _AUXR	=	0x008e
+                           000090   178 _P1	=	0x0090
+                           000098   179 _SCON	=	0x0098
+                           000099   180 _SBUF	=	0x0099
+                           0000A0   181 _P2	=	0x00a0
+                           0000A2   182 _AUXR1	=	0x00a2
+                           0000A8   183 _IE	=	0x00a8
+                           0000A9   184 _SADDR	=	0x00a9
+                           0000B0   185 _P3	=	0x00b0
+                           0000B7   186 _IPH	=	0x00b7
+                           0000B8   187 _IP	=	0x00b8
+                           0000B9   188 _SADEN	=	0x00b9
+                           0000C0   189 _XICON	=	0x00c0
+                           0000C8   190 _T2CON	=	0x00c8
+                           0000C9   191 _T2MOD	=	0x00c9
+                           0000CA   192 _RCAP2L	=	0x00ca
+                           0000CB   193 _RCAP2H	=	0x00cb
+                           0000CC   194 _TL2	=	0x00cc
+                           0000CD   195 _TH2	=	0x00cd
+                           0000D0   196 _PSW	=	0x00d0
+                           0000E0   197 _ACC	=	0x00e0
+                           0000E1   198 _WDT_CONTR	=	0x00e1
+                           0000E2   199 _ISP_DATA	=	0x00e2
+                           0000E3   200 _ISP_ADDRH	=	0x00e3
+                           0000E4   201 _ISP_ADDRL	=	0x00e4
+                           0000E5   202 _ISP_CMD	=	0x00e5
+                           0000E6   203 _ISP_TRIG	=	0x00e6
+                           0000E7   204 _ISP_CONTR	=	0x00e7
+                           0000E8   205 _P4	=	0x00e8
+                           0000F0   206 _B	=	0x00f0
+                                    207 ;--------------------------------------------------------
+                                    208 ; special function bits
+                                    209 ;--------------------------------------------------------
+                                    210 	.area RSEG    (ABS,DATA)
+      000000                        211 	.org 0x0000
+                           000080   212 _P00	=	0x0080
+                           000081   213 _P01	=	0x0081
+                           000082   214 _P02	=	0x0082
+                           000083   215 _P03	=	0x0083
+                           000084   216 _P04	=	0x0084
+                           000085   217 _P05	=	0x0085
+                           000086   218 _P06	=	0x0086
+                           000087   219 _P07	=	0x0087
+                           00008F   220 _TF1	=	0x008f
+                           00008E   221 _TR1	=	0x008e
+                           00008D   222 _TF0	=	0x008d
+                           00008C   223 _TR0	=	0x008c
+                           00008B   224 _IE1	=	0x008b
+                           00008A   225 _IT1	=	0x008a
+                           000089   226 _IE0	=	0x0089
+                           000088   227 _IT0	=	0x0088
+                           000090   228 _P10	=	0x0090
+                           000091   229 _P11	=	0x0091
+                           000092   230 _P12	=	0x0092
+                           000093   231 _P13	=	0x0093
+                           000094   232 _P14	=	0x0094
+                           000095   233 _P15	=	0x0095
+                           000096   234 _P16	=	0x0096
+                           000097   235 _P17	=	0x0097
+                           000091   236 _T2EX	=	0x0091
+                           000090   237 _T2	=	0x0090
+                           00009F   238 _SM0	=	0x009f
+                           00009E   239 _SM1	=	0x009e
+                           00009D   240 _SM2	=	0x009d
+                           00009C   241 _REN	=	0x009c
+                           00009B   242 _TB8	=	0x009b
+                           00009A   243 _RB8	=	0x009a
+                           000099   244 _TI	=	0x0099
+                           000098   245 _RI	=	0x0098
+                           0000A0   246 _P20	=	0x00a0
+                           0000A1   247 _P21	=	0x00a1
+                           0000A2   248 _P22	=	0x00a2
+                           0000A3   249 _P23	=	0x00a3
+                           0000A4   250 _P24	=	0x00a4
+                           0000A5   251 _P25	=	0x00a5
+                           0000A6   252 _P26	=	0x00a6
+                           0000A7   253 _P27	=	0x00a7
+                           0000AF   254 _EA	=	0x00af
+                           0000AE   255 _EC	=	0x00ae
+                           0000AD   256 _ET2	=	0x00ad
+                           0000AC   257 _ES	=	0x00ac
+                           0000AB   258 _ET1	=	0x00ab
+                           0000AA   259 _EX1	=	0x00aa
+                           0000A9   260 _ET0	=	0x00a9
+                           0000A8   261 _EX0	=	0x00a8
+                           0000B0   262 _P30	=	0x00b0
+                           0000B1   263 _P31	=	0x00b1
+                           0000B2   264 _P32	=	0x00b2
+                           0000B3   265 _P33	=	0x00b3
+                           0000B4   266 _P34	=	0x00b4
+                           0000B5   267 _P35	=	0x00b5
+                           0000B6   268 _P36	=	0x00b6
+                           0000B7   269 _P37	=	0x00b7
+                           0000B7   270 _RD	=	0x00b7
+                           0000B6   271 _WR	=	0x00b6
+                           0000B5   272 _T1	=	0x00b5
+                           0000B4   273 _T0	=	0x00b4
+                           0000B3   274 _INT1	=	0x00b3
+                           0000B2   275 _INT0	=	0x00b2
+                           0000B1   276 _TXD	=	0x00b1
+                           0000B0   277 _RXD	=	0x00b0
+                           0000BD   278 _PT2	=	0x00bd
+                           0000BC   279 _PS	=	0x00bc
+                           0000BB   280 _PT1	=	0x00bb
+                           0000BA   281 _PX1	=	0x00ba
+                           0000B9   282 _PT0	=	0x00b9
+                           0000B8   283 _PX0	=	0x00b8
+                           0000C7   284 _PX3	=	0x00c7
+                           0000C6   285 _EX3	=	0x00c6
+                           0000C5   286 _IE3	=	0x00c5
+                           0000C4   287 _IT3	=	0x00c4
+                           0000C3   288 _PX2	=	0x00c3
+                           0000C2   289 _EX2	=	0x00c2
+                           0000C1   290 _IE2	=	0x00c1
+                           0000C0   291 _IT2	=	0x00c0
+                           0000CF   292 _TF2	=	0x00cf
+                           0000CE   293 _EXF2	=	0x00ce
+                           0000CD   294 _RCLK	=	0x00cd
+                           0000CC   295 _TCLK	=	0x00cc
+                           0000CB   296 _EXEN2	=	0x00cb
+                           0000CA   297 _TR2	=	0x00ca
+                           0000C9   298 _C_T2	=	0x00c9
+                           0000C8   299 _CP_RL2	=	0x00c8
+                           0000D7   300 _CY	=	0x00d7
+                           0000D6   301 _AC	=	0x00d6
+                           0000D5   302 _F0	=	0x00d5
+                           0000D4   303 _RS1	=	0x00d4
+                           0000D3   304 _RS0	=	0x00d3
+                           0000D2   305 _OV	=	0x00d2
+                           0000D1   306 _F1	=	0x00d1
+                           0000D0   307 _P	=	0x00d0
+                           0000E8   308 _P40	=	0x00e8
+                           0000E9   309 _P41	=	0x00e9
+                           0000EA   310 _P42	=	0x00ea
+                           0000EB   311 _P43	=	0x00eb
+                           0000EC   312 _P44	=	0x00ec
+                           0000ED   313 _P45	=	0x00ed
+                           0000EE   314 _P46	=	0x00ee
+                           0000EF   315 _P47	=	0x00ef
+                                    316 ;--------------------------------------------------------
+                                    317 ; overlayable register banks
+                                    318 ;--------------------------------------------------------
+                                    319 	.area REG_BANK_0	(REL,OVR,DATA)
+      000000                        320 	.ds 8
+                                    321 ;--------------------------------------------------------
+                                    322 ; internal ram data
+                                    323 ;--------------------------------------------------------
+                                    324 	.area DSEG    (DATA)
+      000000                        325 _main_buf_131072_10:
+      000000                        326 	.ds 3
+                                    327 ;--------------------------------------------------------
+                                    328 ; overlayable items in internal ram
+                                    329 ;--------------------------------------------------------
+                                    330 ;--------------------------------------------------------
+                                    331 ; Stack segment in internal ram
+                                    332 ;--------------------------------------------------------
+                                    333 	.area	SSEG
+      000000                        334 __start__stack:
+      000000                        335 	.ds	1
+                                    336 
+                                    337 ;--------------------------------------------------------
+                                    338 ; indirectly addressable internal ram data
+                                    339 ;--------------------------------------------------------
+                                    340 	.area ISEG    (DATA)
+                                    341 ;--------------------------------------------------------
+                                    342 ; absolute internal ram data
+                                    343 ;--------------------------------------------------------
+                                    344 	.area IABS    (ABS,DATA)
+                                    345 	.area IABS    (ABS,DATA)
+                                    346 ;--------------------------------------------------------
+                                    347 ; bit data
+                                    348 ;--------------------------------------------------------
+                                    349 	.area BSEG    (BIT)
+                                    350 ;--------------------------------------------------------
+                                    351 ; paged external ram data
+                                    352 ;--------------------------------------------------------
+                                    353 	.area PSEG    (PAG,XDATA)
+                                    354 ;--------------------------------------------------------
+                                    355 ; external ram data
+                                    356 ;--------------------------------------------------------
+                                    357 	.area XSEG    (XDATA)
+                                    358 ;--------------------------------------------------------
+                                    359 ; absolute external ram data
+                                    360 ;--------------------------------------------------------
+                                    361 	.area XABS    (ABS,XDATA)
+                                    362 ;--------------------------------------------------------
+                                    363 ; external initialized ram data
+                                    364 ;--------------------------------------------------------
+                                    365 	.area XISEG   (XDATA)
+                                    366 	.area HOME    (CODE)
+                                    367 	.area GSINIT0 (CODE)
+                                    368 	.area GSINIT1 (CODE)
+                                    369 	.area GSINIT2 (CODE)
+                                    370 	.area GSINIT3 (CODE)
+                                    371 	.area GSINIT4 (CODE)
+                                    372 	.area GSINIT5 (CODE)
+                                    373 	.area GSINIT  (CODE)
+                                    374 	.area GSFINAL (CODE)
+                                    375 	.area CSEG    (CODE)
+                                    376 ;--------------------------------------------------------
+                                    377 ; interrupt vector
+                                    378 ;--------------------------------------------------------
+                                    379 	.area HOME    (CODE)
+      000000                        380 __interrupt_vect:
+      000000 02r00r00         [24]  381 	ljmp	__sdcc_gsinit_startup
+                                    382 ;--------------------------------------------------------
+                                    383 ; global & static initialisations
+                                    384 ;--------------------------------------------------------
+                                    385 	.area HOME    (CODE)
+                                    386 	.area GSINIT  (CODE)
+                                    387 	.area GSFINAL (CODE)
+                                    388 	.area GSINIT  (CODE)
+                                    389 	.globl __sdcc_gsinit_startup
+                                    390 	.globl __sdcc_program_startup
+                                    391 	.globl __start__stack
+                                    392 	.globl __mcs51_genXINIT
+                                    393 	.globl __mcs51_genXRAMCLEAR
+                                    394 	.globl __mcs51_genRAMCLEAR
+                                    395 	.area GSFINAL (CODE)
+      000000 02r00r03         [24]  396 	ljmp	__sdcc_program_startup
+                                    397 ;--------------------------------------------------------
+                                    398 ; Home
+                                    399 ;--------------------------------------------------------
+                                    400 	.area HOME    (CODE)
+                                    401 	.area HOME    (CODE)
+      000003                        402 __sdcc_program_startup:
+      000003 02r00r00         [24]  403 	ljmp	_main
+                                    404 ;	return from main will return to caller
+                                    405 ;--------------------------------------------------------
+                                    406 ; code
+                                    407 ;--------------------------------------------------------
+                                    408 	.area CSEG    (CODE)
+                                    409 ;------------------------------------------------------------
+                                    410 ;Allocation info for local variables in function 'main'
+                                    411 ;------------------------------------------------------------
+                                    412 ;sec                       Allocated to registers r7 
+                                    413 ;buf                       Allocated with name '_main_buf_131072_10'
+                                    414 ;------------------------------------------------------------
+                                    415 ;	src/main.c:6: void main(void)
+                                    416 ;	-----------------------------------------
+                                    417 ;	 function main
+                                    418 ;	-----------------------------------------
+      000000                        419 _main:
+                           000007   420 	ar7 = 0x07
+                           000006   421 	ar6 = 0x06
+                           000005   422 	ar5 = 0x05
+                           000004   423 	ar4 = 0x04
+                           000003   424 	ar3 = 0x03
+                           000002   425 	ar2 = 0x02
+                           000001   426 	ar1 = 0x01
+                           000000   427 	ar0 = 0x00
+                                    428 ;	src/main.c:8: lcd1602_init();
+      000000 12r00r00         [24]  429 	lcall	_lcd1602_init
+                                    430 ;	src/main.c:9: DS1302_writebyte(0x80,0x03);
+      000003 75*00 03         [24]  431 	mov	_DS1302_writebyte_PARM_2,#0x03
+      000006 75 82 80         [24]  432 	mov	dpl,#0x80
+      000009 12r00r00         [24]  433 	lcall	_DS1302_writebyte
+                                    434 ;	src/main.c:10: while(1)
+      00000C                        435 00102$:
+                                    436 ;	src/main.c:12: unsigned char sec = DS1302_readbyte(0x81);
+      00000C 75 82 81         [24]  437 	mov	dpl,#0x81
+      00000F 12r00r00         [24]  438 	lcall	_DS1302_readbyte
+                                    439 ;	src/main.c:14: buf[0] = (sec >> 4) + '0';
+      000012 E5 82            [12]  440 	mov	a,dpl
+      000014 FF               [12]  441 	mov	r7,a
+      000015 C4               [12]  442 	swap	a
+      000016 54 0F            [12]  443 	anl	a,#0x0f
+      000018 24 30            [12]  444 	add	a,#0x30
+      00001A F5*00            [12]  445 	mov	_main_buf_131072_10,a
+                                    446 ;	src/main.c:15: buf[1] = (sec & 0x0F) + '0';
+      00001C 74 0F            [12]  447 	mov	a,#0x0f
+      00001E 5F               [12]  448 	anl	a,r7
+      00001F 24 30            [12]  449 	add	a,#0x30
+      000021 F5*01            [12]  450 	mov	(_main_buf_131072_10 + 0x0001),a
+                                    451 ;	src/main.c:16: buf[2] = '\0';
+      000023 75*02 00         [24]  452 	mov	(_main_buf_131072_10 + 0x0002),#0x00
+                                    453 ;	src/main.c:17: lcd1602_show_string(0,0,buf);
+      000026 75*00r00         [24]  454 	mov	_lcd1602_show_string_PARM_3,#_main_buf_131072_10
+      000029 75*01 00         [24]  455 	mov	(_lcd1602_show_string_PARM_3 + 1),#0x00
+      00002C 75*02 40         [24]  456 	mov	(_lcd1602_show_string_PARM_3 + 2),#0x40
+      00002F 75*00 00         [24]  457 	mov	_lcd1602_show_string_PARM_2,#0x00
+      000032 75 82 00         [24]  458 	mov	dpl,#0x00
+      000035 12r00r00         [24]  459 	lcall	_lcd1602_show_string
+                                    460 ;	src/main.c:19: }
+      000038 80 D2            [24]  461 	sjmp	00102$
+                                    462 	.area CSEG    (CODE)
+                                    463 	.area CONST   (CODE)
+                                    464 	.area XINIT   (CODE)
+                                    465 	.area CABS    (ABS,CODE)
